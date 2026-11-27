@@ -20,111 +20,111 @@ const CONFIG = {
 const QUESTIONS = [
   {
     id: 1,
-    text: 'Según Émile Durkheim, las normas sociales:',
+    text: 'Para Émile Durkheim, las normas sociales son:',
     options: [
-      'Las inventa cada persona según lo que quiere.',
-      'Solo existen si están escritas en una ley.',
-      'Existen antes que nosotros, las aprendemos y nos presionan desde afuera a cumplirlas.',
-      'Solo las siguen las personas adultas.'
+      'Reglas que cada quien inventa como quiere.',
+      'Gustos personales de cada persona.',
+      'Reglas que aprendemos de la sociedad y que nos dicen cómo comportarnos.',
+      'Leyes que solo usan los jueces.'
     ],
     answer: 2   // C
   },
   {
     id: 2,
-    text: 'Si un compañero no saluda al llegar al salón y el grupo lo critica, se trata del incumplimiento de una norma:',
+    text: 'Saludar al llegar al salón es una norma:',
     options: [
-      'Social o de trato',
-      'Jurídica',
+      'Social (de trato)',
+      'Jurídica (de la ley)',
       'Religiosa',
-      'Constitucional'
+      'Deportiva'
     ],
     answer: 0   // A
   },
   {
     id: 3,
-    text: 'En una comunidad indígena de Hidalgo eligen a su delegado en asamblea, como se ha hecho por generaciones. Esto es un ejemplo de:',
+    text: 'Cuando una comunidad indígena elige a sus autoridades como lo hacían sus abuelos, a eso se le llama:',
     options: [
-      'Una ley federal',
-      'Una norma moral',
-      'Una regla del reglamento escolar',
-      'Normatividad consuetudinaria (usos y costumbres)'
+      'Ley federal',
+      'Moda',
+      'Reglamento escolar',
+      'Usos y costumbres'
     ],
     answer: 3   // D
   },
   {
     id: 4,
-    text: 'La idea central de "El contrato social" de Rousseau es que:',
+    text: 'Según Rousseau, el contrato social es:',
     options: [
-      'El rey recibe su poder directamente de Dios.',
-      'Las personas acuerdan vivir bajo reglas comunes que expresan la voluntad general.',
-      'El más fuerte debe gobernar a los demás.',
-      'No se necesitan reglas para vivir en sociedad.'
+      'Un contrato para rentar una casa.',
+      'Un acuerdo entre las personas para vivir con reglas comunes.',
+      'Una orden del rey.',
+      'Un contrato de trabajo.'
     ],
     answer: 1   // B
   },
   {
     id: 5,
-    text: 'Revisar el contrato social con perspectiva de género significa preguntarse:',
+    text: 'Ver el contrato social con perspectiva de género busca que:',
     options: [
-      'Cuántos hombres firmaron la Constitución.',
-      'Qué ropa deben usar hombres y mujeres.',
-      'Por qué las mujeres no deben participar en política.',
-      'Si las mujeres fueron incluidas en igualdad cuando se definieron los derechos y las reglas de la sociedad.'
+      'Los hombres tengan más derechos.',
+      'Las mujeres no participen en política.',
+      'Solo las mujeres tengan derechos.',
+      'Mujeres y hombres tengan los mismos derechos y oportunidades.'
     ],
     answer: 3   // D
   },
   {
     id: 6,
-    text: '¿Qué nivel de gobierno se encarga de la recolección de basura, el alumbrado público y el agua potable en tu colonia?',
+    text: '¿Quién se encarga de la basura y el alumbrado público de tu colonia?',
     options: [
-      'Federal',
-      'Estatal',
-      'Municipal',
-      'Internacional'
+      'El gobierno federal',
+      'El gobierno estatal',
+      'El gobierno municipal (presidencia municipal)',
+      'La ONU'
     ],
     answer: 2   // C
   },
   {
     id: 7,
-    text: 'Una acción afirmativa es:',
+    text: 'Una acción afirmativa es una medida para:',
     options: [
-      'Una medida temporal para corregir una desigualdad y dar oportunidades a un grupo en desventaja.',
-      'Un castigo para quien discrimina.',
-      'Un privilegio permanente para un grupo.',
-      'Una ley que prohíbe votar a ciertos grupos.'
+      'Ayudar a un grupo en desventaja a tener las mismas oportunidades.',
+      'Castigar a las personas que se portan mal.',
+      'Dar privilegios a las personas ricas.',
+      'Quitarle derechos a un grupo.'
     ],
     answer: 0   // A
   },
   {
     id: 8,
-    text: 'Cuando a un joven no lo toman en serio en una reunión solo "por ser chavo", se trata de:',
+    text: 'Discriminar a alguien por su edad se llama:',
     options: [
       'Racismo',
       'Edadismo',
-      'Clasismo',
-      'Acción afirmativa'
+      'Machismo',
+      'Clasismo'
     ],
     answer: 1   // B
   },
   {
     id: 9,
-    text: '¿Cuál de las siguientes es una norma social NO escrita?',
+    text: '¿Cuál de estas normas NO está escrita en una ley?',
     options: [
       'Pagar impuestos.',
-      'Respetar el semáforo en rojo.',
-      'Saludar a los mayores al llegar a una casa.',
-      'Tener 18 años para votar.'
+      'Respetar el semáforo.',
+      'Decir "gracias" cuando alguien te ayuda.',
+      'Tener credencial para votar.'
     ],
     answer: 2   // C
   },
   {
     id: 10,
-    text: 'Una comunidad rural que no tiene escuela cercana ni centro de salud es un ejemplo de:',
+    text: 'Si en una comunidad no hay escuela ni centro de salud, sus habitantes:',
     options: [
-      'Edadismo',
-      'Normatividad consuetudinaria',
-      'Acción afirmativa',
-      'Acceso diferenciado a los derechos (exclusión social)'
+      'Tienen más derechos que los demás.',
+      'No necesitan esos servicios.',
+      'Viven en una ciudad grande.',
+      'Tienen menos acceso a sus derechos (exclusión social).'
     ],
     answer: 3   // D
   }
