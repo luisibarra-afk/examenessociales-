@@ -3,6 +3,7 @@
  * Examen autocalificable: la calificación se calcula en el servidor
  * (las respuestas correctas nunca se envían al navegador del alumno)
  * y cada intento se guarda en la hoja "Resultados".
+ * Todo el proyecto vive en este único archivo: no hace falta crear archivos HTML.
  */
 
 const CONFIG = {
@@ -116,12 +117,8 @@ const QUESTIONS = [
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 function doGet() {
-  let t;
-  try {
-    t = HtmlService.createTemplateFromFile('Index');
-  } catch (e) {
-    t = HtmlService.createTemplateFromFile('index');  // acepta el archivo con minúscula
-  }
+  // La página está dentro de este mismo archivo (HTML_PAGE, al final): no se necesita un archivo HTML aparte
+  const t = HtmlService.createTemplate(HTML_PAGE);
   // El examen (sin respuestas) va incrustado en la página: no depende de google.script.run para cargar
   t.examData = JSON.stringify(getExam()).replace(/</g, '\\u003c');
   return t.evaluate()
@@ -230,3 +227,347 @@ function shuffle_(arr) {
   }
   return a;
 }
+
+// ───────────────────────── Página del examen ─────────────────────────
+const HTML_PAGE = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --guinda: #9b1c1c;
+      --guinda-dark: #7a1515;
+      --ink: #1f1f1f;
+      --muted: #5f5f5f;
+      --line: #e3ddd8;
+      --bg: #f6f3f0;
+      --card: #ffffff;
+      --ok: #1e7a3c;
+      --bad: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--guinda);
+      color: #fff;
+      padding: 20px 16px;
+    }
+    header .wrap { max-width: 760px; margin: 0 auto; }
+    header h1 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+    header p { margin: 4px 0 0; opacity: .85; font-size: .95rem; }
+    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    label.field { display: block; font-weight: 600; margin-bottom: 14px; }
+    label.field input {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #cfc7c0;
+      border-radius: 8px;
+    }
+    label.field input:focus { outline: 2px solid var(--guinda); border-color: var(--guinda); }
+    ul.rules { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+    button {
+      background: var(--guinda);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover { background: var(--guinda-dark); }
+    button:disabled { background: #b9a9a9; cursor: not-allowed; }
+    .q-num { color: var(--guinda); font-weight: 700; font-size: .9rem; }
+    .q-text { font-weight: 600; margin: 4px 0 12px; }
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .opt:hover { border-color: #c9b3b3; }
+    .opt input { margin-top: 4px; accent-color: var(--guinda); }
+    .opt.selected { border-color: var(--guinda); background: #fbf2f2; }
+    .q.missing { border-color: var(--bad); }
+    .progress {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 10px 0;
+      font-size: .9rem;
+      color: var(--muted);
+      z-index: 2;
+    }
+    .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 0; background: var(--guinda); transition: width .2s; }
+    .msg { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+    .msg.error { background: #fdecea; color: var(--bad); }
+    .score { text-align: center; }
+    .score .big { font-size: 3rem; font-weight: 800; color: var(--guinda); line-height: 1.1; }
+    .review { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 16px; }
+    .review div { padding: 8px; border-radius: 8px; font-weight: 600; text-align: center; }
+    .review .ok { background: #e7f4ec; color: var(--ok); }
+    .review .bad { background: #fdecea; color: var(--bad); }
+    .hidden { display: none; }
+    .loading { text-align: center; color: var(--muted); padding: 40px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1 id="title">Examen</h1>
+      <p id="subtitle">CBTis No. 179</p>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading" class="loading">Cargando examen…</div>
+    <div id="error" class="msg error hidden"></div>
+
+    <!-- Paso 1: datos del alumno -->
+    <section id="start" class="card hidden">
+      <label class="field">Nombre completo (apellidos y nombre)
+        <input id="nombre" type="text" autocomplete="name" placeholder="Ej. Hernández López María Fernanda">
+      </label>
+      <ul class="rules">
+        <li>Son 10 preguntas de opción múltiple. Solo una respuesta es correcta.</li>
+        <li>Tienes un solo intento. Al enviar ya no podrás cambiar tus respuestas.</li>
+        <li>Se registra si sales de esta pestaña durante el examen.</li>
+      </ul>
+      <button id="btnStart">Comenzar examen</button>
+    </section>
+
+    <!-- Paso 2: preguntas -->
+    <section id="exam" class="hidden">
+      <div class="progress">
+        <span id="progressText">0 de 10 contestadas</span>
+        <div class="bar"><span id="progressBar"></span></div>
+      </div>
+      <div id="questions"></div>
+      <button id="btnSubmit">Enviar examen</button>
+    </section>
+
+    <!-- Paso 3: resultado -->
+    <section id="result" class="card score hidden">
+      <p id="resName"></p>
+      <div class="big" id="resGrade"></div>
+      <p id="resHits"></p>
+      <div id="review" class="review"></div>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:16px">Tu resultado ya quedó registrado. Puedes cerrar esta página.</p>
+    </section>
+  </main>
+
+  <script>
+    var EXAM_DATA = <?!= examData ?>;
+    var exam = null;
+    var answers = {};
+    var startedAt = 0;
+    var tabSwitches = 0;
+    var DONE_KEY = 'cs1_parcial2_enviado';
+
+    function $(id) { return document.getElementById(id); }
+    function show(id) { $(id).classList.remove('hidden'); }
+    function hide(id) { $(id).classList.add('hidden'); }
+    function showError(text) { var e = $('error'); e.textContent = text; show('error'); window.scrollTo(0, 0); }
+    function clearError() { hide('error'); }
+
+    function alreadySent() {
+      try { return localStorage.getItem(DONE_KEY) === '1'; } catch (e) { return false; }
+    }
+    function markSent() {
+      try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {}
+    }
+
+    // Cualquier error de la página se muestra en pantalla en lugar de quedarse en "Cargando"
+    window.onerror = function (msg) {
+      hide('loading');
+      showError('Error en la página: ' + msg);
+    };
+
+    function init() {
+      var data = EXAM_DATA;
+      hide('loading');
+      $('title').textContent = data.title;
+      $('subtitle').textContent = data.subtitle;
+      if (!data.open) { showError('El examen está cerrado.'); return; }
+      if (alreadySent()) { showError('Este dispositivo ya envió un examen. Si es un error, avisa a tu docente.'); return; }
+      exam = data;
+      show('start');
+    }
+
+    function renderQuestions() {
+      var cont = $('questions');
+      cont.innerHTML = '';
+      exam.questions.forEach(function (q, idx) {
+        var card = document.createElement('div');
+        card.className = 'card q';
+        card.id = 'q-' + q.id;
+
+        var num = document.createElement('div');
+        num.className = 'q-num';
+        num.textContent = 'Pregunta ' + (idx + 1) + ' de ' + exam.questions.length;
+        card.appendChild(num);
+
+        var txt = document.createElement('div');
+        txt.className = 'q-text';
+        txt.textContent = q.text;
+        card.appendChild(txt);
+
+        q.options.forEach(function (o, j) {
+          var lab = document.createElement('label');
+          lab.className = 'opt';
+          var inp = document.createElement('input');
+          inp.type = 'radio';
+          inp.name = 'q' + q.id;
+          inp.value = o.i;
+          inp.addEventListener('change', function () {
+            answers[q.id] = o.i;
+            card.classList.remove('missing');
+            Array.prototype.forEach.call(card.querySelectorAll('.opt'), function (el) { el.classList.remove('selected'); });
+            lab.classList.add('selected');
+            updateProgress();
+          });
+          var span = document.createElement('span');
+          span.textContent = String.fromCharCode(97 + j) + ') ' + o.t;
+          lab.appendChild(inp);
+          lab.appendChild(span);
+          card.appendChild(lab);
+        });
+        cont.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      var total = exam.questions.length;
+      var done = Object.keys(answers).length;
+      $('progressText').textContent = done + ' de ' + total + ' contestadas';
+      $('progressBar').style.width = (done / total * 100) + '%';
+    }
+
+    $('btnStart').addEventListener('click', function () {
+      clearError();
+      var nombre = $('nombre').value.trim();
+      if (nombre.split(/\\s+/).length < 2 || nombre.length < 5) { showError('Escribe tu nombre completo.'); return; }
+      $('nombre').disabled = true;
+      hide('start');
+      renderQuestions();
+      show('exam');
+      startedAt = Date.now();
+      window.scrollTo(0, 0);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (startedAt && document.hidden && !$('exam').classList.contains('hidden')) tabSwitches++;
+    });
+
+    $('btnSubmit').addEventListener('click', function () {
+      clearError();
+      var missing = exam.questions.filter(function (q) { return answers[q.id] === undefined; });
+      if (missing.length) {
+        missing.forEach(function (q) { $('q-' + q.id).classList.add('missing'); });
+        showError('Te faltan ' + missing.length + ' pregunta(s) por contestar. Están marcadas en rojo.');
+        $('q-' + missing[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (!confirmSend()) return;
+      var btn = $('btnSubmit');
+      btn.disabled = true;
+      btn.textContent = 'Enviando…';
+      var sendTimer = setTimeout(function () {
+        if (btn.disabled) {
+          btn.disabled = false;
+          btn.textContent = 'Enviar examen';
+          showError('El envío está tardando demasiado. Revisa tu conexión y vuelve a presionar "Enviar examen". Si estás con varias cuentas de Google abiertas, usa una ventana de incógnito.');
+        }
+      }, 25000);
+      google.script.run
+        .withSuccessHandler(function (res) {
+          clearTimeout(sendTimer);
+          if (!res.ok) {
+            btn.disabled = false;
+            btn.textContent = 'Enviar examen';
+            showError(res.msg);
+            return;
+          }
+          markSent();
+          showResult(res);
+        })
+        .withFailureHandler(function (err) {
+          clearTimeout(sendTimer);
+          btn.disabled = false;
+          btn.textContent = 'Enviar examen';
+          showError('No se pudo enviar. Revisa tu conexión e intenta de nuevo. (' + err.message + ')');
+        })
+        .submitExam({
+          nombre: $('nombre').value,
+          answers: answers,
+          startedAt: startedAt,
+          tabSwitches: tabSwitches
+        });
+    });
+
+    // Confirmación en la misma página (sin cuadros de diálogo del navegador)
+    var confirmArmed = false;
+    function confirmSend() {
+      var btn = $('btnSubmit');
+      if (confirmArmed) return true;
+      confirmArmed = true;
+      btn.textContent = 'Confirmar envío (ya no podrás cambiar respuestas)';
+      setTimeout(function () {
+        if (confirmArmed && !btn.disabled) { confirmArmed = false; btn.textContent = 'Enviar examen'; }
+      }, 6000);
+      return false;
+    }
+
+    function showResult(res) {
+      hide('exam');
+      $('resName').textContent = $('nombre').value.trim();
+      $('resGrade').textContent = res.calificacion.toFixed(1);
+      $('resHits').textContent = res.aciertos + ' de ' + res.total + ' aciertos';
+      var rv = $('review');
+      rv.innerHTML = '';
+      if (res.detalle) {
+        // Se muestra en el orden en que el alumno vio las preguntas
+        var order = exam.questions.map(function (q) { return q.id; });
+        order.forEach(function (id, idx) {
+          var d = res.detalle.filter(function (x) { return x.id === id; })[0];
+          var el = document.createElement('div');
+          el.className = d && d.correct ? 'ok' : 'bad';
+          el.textContent = 'Pregunta ' + (idx + 1) + (d && d.correct ? ' ✓' : ' ✗');
+          rv.appendChild(el);
+        });
+      }
+      show('result');
+      window.scrollTo(0, 0);
+    }
+
+    init();
+  </script>
+</body>
+</html>
+`;

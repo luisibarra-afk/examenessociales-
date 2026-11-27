@@ -2,20 +2,16 @@
 
 Examen autocalificable de 10 preguntas de opción múltiple (propósitos formativos 3 y 4) para primer semestre de Mecatrónica, turno vespertino, hecho con Google Apps Script. La calificación se calcula en el servidor y cada intento se guarda en una hoja de Google Sheets.
 
-## Archivos
+## Archivo
 
-| Archivo | Contenido |
-| --- | --- |
-| `Code.gs` | Configuración, preguntas, clave de respuestas, calificación y registro en la hoja |
-| `index.html` | Interfaz del examen para el alumno |
+Todo está en `Code.gs`: configuración, preguntas, clave, calificación, registro en la hoja y la página del examen (constante `HTML_PAGE`). No se necesita ningún archivo HTML aparte.
 
 ## Instalación
 
 1. Crea una hoja de Google Sheets nueva y entra a **Extensiones → Apps Script**.
-2. Reemplaza el contenido de `Código.gs` con `Code.gs`.
-3. Crea un archivo HTML llamado `Index` (o `index`) y pega `index.html`.
-4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: **Yo**. Acceso: **Cualquier usuario**.
-5. Autoriza los permisos y comparte la URL con los alumnos.
+2. Reemplaza el contenido de `Código.gs` con `Code.gs`. Si existe un archivo HTML de una versión anterior, puedes borrarlo.
+3. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: **Yo**. Acceso: **Cualquier usuario**.
+4. Autoriza los permisos y comparte la URL con los alumnos.
 
 Después de cualquier cambio: **Implementar → Gestionar implementaciones → editar → Nueva versión**.
 
