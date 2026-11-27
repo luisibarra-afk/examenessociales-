@@ -7,13 +7,13 @@ Examen autocalificable de 10 preguntas de opción múltiple (propósitos formati
 | Archivo | Contenido |
 | --- | --- |
 | `Code.gs` | Configuración, preguntas, clave de respuestas, calificación y registro en la hoja |
-| `Index.html` | Interfaz del examen para el alumno |
+| `index.html` | Interfaz del examen para el alumno |
 
 ## Instalación
 
 1. Crea una hoja de Google Sheets nueva y entra a **Extensiones → Apps Script**.
 2. Reemplaza el contenido de `Código.gs` con `Code.gs`.
-3. Crea un archivo HTML llamado exactamente `Index` y pega `Index.html`.
+3. Crea un archivo HTML llamado `Index` (o `index`) y pega `index.html`.
 4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: **Yo**. Acceso: **Cualquier usuario**.
 5. Autoriza los permisos y comparte la URL con los alumnos.
 

@@ -116,7 +116,12 @@ const QUESTIONS = [
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 function doGet() {
-  const t = HtmlService.createTemplateFromFile('Index');
+  let t;
+  try {
+    t = HtmlService.createTemplateFromFile('Index');
+  } catch (e) {
+    t = HtmlService.createTemplateFromFile('index');  // acepta el archivo con minúscula
+  }
   // El examen (sin respuestas) va incrustado en la página: no depende de google.script.run para cargar
   t.examData = JSON.stringify(getExam()).replace(/</g, '\\u003c');
   return t.evaluate()
