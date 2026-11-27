@@ -116,8 +116,10 @@ const QUESTIONS = [
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 function doGet() {
-  return HtmlService.createTemplateFromFile('Index')
-    .evaluate()
+  const t = HtmlService.createTemplateFromFile('Index');
+  // El examen (sin respuestas) va incrustado en la página: no depende de google.script.run para cargar
+  t.examData = JSON.stringify(getExam()).replace(/</g, '\\u003c');
+  return t.evaluate()
     .setTitle(CONFIG.TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);

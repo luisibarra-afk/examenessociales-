@@ -151,6 +151,7 @@
   </main>
 
   <script>
+    var EXAM_DATA = <?!= examData ?>;
     var exam = null;
     var answers = {};
     var startedAt = 0;
@@ -170,22 +171,21 @@
       try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {}
     }
 
+    // Cualquier error de la página se muestra en pantalla en lugar de quedarse en "Cargando"
+    window.onerror = function (msg) {
+      hide('loading');
+      showError('Error en la página: ' + msg);
+    };
+
     function init() {
-      google.script.run
-        .withSuccessHandler(function (data) {
-          hide('loading');
-          $('title').textContent = data.title;
-          $('subtitle').textContent = data.subtitle;
-          if (!data.open) { showError('El examen está cerrado.'); return; }
-          if (alreadySent()) { showError('Este dispositivo ya envió un examen. Si es un error, avisa a tu docente.'); return; }
-          exam = data;
-          show('start');
-        })
-        .withFailureHandler(function (err) {
-          hide('loading');
-          showError('No se pudo cargar el examen. Recarga la página. (' + err.message + ')');
-        })
-        .getExam();
+      var data = EXAM_DATA;
+      hide('loading');
+      $('title').textContent = data.title;
+      $('subtitle').textContent = data.subtitle;
+      if (!data.open) { showError('El examen está cerrado.'); return; }
+      if (alreadySent()) { showError('Este dispositivo ya envió un examen. Si es un error, avisa a tu docente.'); return; }
+      exam = data;
+      show('start');
     }
 
     function renderQuestions() {
@@ -267,8 +267,16 @@
       var btn = $('btnSubmit');
       btn.disabled = true;
       btn.textContent = 'Enviando…';
+      var sendTimer = setTimeout(function () {
+        if (btn.disabled) {
+          btn.disabled = false;
+          btn.textContent = 'Enviar examen';
+          showError('El envío está tardando demasiado. Revisa tu conexión y vuelve a presionar "Enviar examen". Si estás con varias cuentas de Google abiertas, usa una ventana de incógnito.');
+        }
+      }, 25000);
       google.script.run
         .withSuccessHandler(function (res) {
+          clearTimeout(sendTimer);
           if (!res.ok) {
             btn.disabled = false;
             btn.textContent = 'Enviar examen';
@@ -279,6 +287,7 @@
           showResult(res);
         })
         .withFailureHandler(function (err) {
+          clearTimeout(sendTimer);
           btn.disabled = false;
           btn.textContent = 'Enviar examen';
           showError('No se pudo enviar. Revisa tu conexión e intenta de nuevo. (' + err.message + ')');
