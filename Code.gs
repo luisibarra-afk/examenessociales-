@@ -16,34 +16,40 @@ const CONFIG = {
 };
 
 // answer = índice de la opción correcta (0 = a, 1 = b, 2 = c, 3 = d)
+// Clave impresa: 1-C 2-A 3-D 4-B 5-D 6-C 7-A 8-B 9-C 10-D (en línea las opciones además se barajan por alumno)
 const QUESTIONS = [
   {
     id: 1,
     text: 'Según Émile Durkheim, las normas sociales:',
     options: [
       'Las inventa cada persona según lo que quiere.',
-      'Existen antes que nosotros, las aprendemos y nos presionan desde afuera a cumplirlas.',
       'Solo existen si están escritas en una ley.',
+      'Existen antes que nosotros, las aprendemos y nos presionan desde afuera a cumplirlas.',
       'Solo las siguen las personas adultas.'
     ],
-    answer: 1
+    answer: 2   // C
   },
   {
     id: 2,
     text: 'Si un compañero no saluda al llegar al salón y el grupo lo critica, se trata del incumplimiento de una norma:',
-    options: ['Jurídica', 'Religiosa', 'Social o de trato', 'Constitucional'],
-    answer: 2
+    options: [
+      'Social o de trato',
+      'Jurídica',
+      'Religiosa',
+      'Constitucional'
+    ],
+    answer: 0   // A
   },
   {
     id: 3,
     text: 'En una comunidad indígena de Hidalgo eligen a su delegado en asamblea, como se ha hecho por generaciones. Esto es un ejemplo de:',
     options: [
-      'Normatividad consuetudinaria (usos y costumbres)',
       'Una ley federal',
       'Una norma moral',
-      'Una regla del reglamento escolar'
+      'Una regla del reglamento escolar',
+      'Normatividad consuetudinaria (usos y costumbres)'
     ],
-    answer: 0
+    answer: 3   // D
   },
   {
     id: 4,
@@ -54,63 +60,73 @@ const QUESTIONS = [
       'El más fuerte debe gobernar a los demás.',
       'No se necesitan reglas para vivir en sociedad.'
     ],
-    answer: 1
+    answer: 1   // B
   },
   {
     id: 5,
     text: 'Revisar el contrato social con perspectiva de género significa preguntarse:',
     options: [
       'Cuántos hombres firmaron la Constitución.',
-      'Si las mujeres fueron incluidas en igualdad cuando se definieron los derechos y las reglas de la sociedad.',
       'Qué ropa deben usar hombres y mujeres.',
-      'Por qué las mujeres no deben participar en política.'
+      'Por qué las mujeres no deben participar en política.',
+      'Si las mujeres fueron incluidas en igualdad cuando se definieron los derechos y las reglas de la sociedad.'
     ],
-    answer: 1
+    answer: 3   // D
   },
   {
     id: 6,
     text: '¿Qué nivel de gobierno se encarga de la recolección de basura, el alumbrado público y el agua potable en tu colonia?',
-    options: ['Federal', 'Estatal', 'Municipal', 'Internacional'],
-    answer: 2
+    options: [
+      'Federal',
+      'Estatal',
+      'Municipal',
+      'Internacional'
+    ],
+    answer: 2   // C
   },
   {
     id: 7,
     text: 'Una acción afirmativa es:',
     options: [
-      'Un castigo para quien discrimina.',
       'Una medida temporal para corregir una desigualdad y dar oportunidades a un grupo en desventaja.',
+      'Un castigo para quien discrimina.',
       'Un privilegio permanente para un grupo.',
       'Una ley que prohíbe votar a ciertos grupos.'
     ],
-    answer: 1
+    answer: 0   // A
   },
   {
     id: 8,
     text: 'Cuando a un joven no lo toman en serio en una reunión solo "por ser chavo", se trata de:',
-    options: ['Racismo', 'Edadismo', 'Clasismo', 'Acción afirmativa'],
-    answer: 1
+    options: [
+      'Racismo',
+      'Edadismo',
+      'Clasismo',
+      'Acción afirmativa'
+    ],
+    answer: 1   // B
   },
   {
     id: 9,
     text: '¿Cuál de las siguientes es una norma social NO escrita?',
     options: [
       'Pagar impuestos.',
-      'Saludar a los mayores al llegar a una casa.',
       'Respetar el semáforo en rojo.',
+      'Saludar a los mayores al llegar a una casa.',
       'Tener 18 años para votar.'
     ],
-    answer: 1
+    answer: 2   // C
   },
   {
     id: 10,
     text: 'Una comunidad rural que no tiene escuela cercana ni centro de salud es un ejemplo de:',
     options: [
       'Edadismo',
-      'Acceso diferenciado a los derechos (exclusión social)',
       'Normatividad consuetudinaria',
-      'Acción afirmativa'
+      'Acción afirmativa',
+      'Acceso diferenciado a los derechos (exclusión social)'
     ],
-    answer: 1
+    answer: 3   // D
   }
 ];
 
