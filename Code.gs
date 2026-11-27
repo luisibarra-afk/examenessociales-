@@ -132,11 +132,14 @@ const QUESTIONS = [
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-function doGet() {
+function doGet(e) {
   // La página está dentro de este mismo archivo (HTML_PAGE, al final): no se necesita un archivo HTML aparte
   const t = HtmlService.createTemplate(HTML_PAGE);
   // El examen (sin respuestas) va incrustado en la página: no depende de google.script.run para cargar
   t.examData = JSON.stringify(getExam()).replace(/</g, '\\u003c');
+  // ?prueba=1 en la URL: el docente puede probar varias veces desde el mismo dispositivo
+  // (el bloqueo por nombre en la hoja sigue activo)
+  t.testMode = !!(e && e.parameter && e.parameter.prueba === '1');
   return t.evaluate()
     .setTitle(CONFIG.TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
@@ -399,6 +402,7 @@ const HTML_PAGE = `<!DOCTYPE html>
 
   <script>
     var EXAM_DATA = <?!= examData ?>;
+    var TEST_MODE = <?!= testMode ? 'true' : 'false' ?>;
     var exam = null;
     var answers = {};
     var startedAt = 0;
@@ -412,9 +416,11 @@ const HTML_PAGE = `<!DOCTYPE html>
     function clearError() { hide('error'); }
 
     function alreadySent() {
+      if (TEST_MODE) return false;
       try { return localStorage.getItem(DONE_KEY) === '1'; } catch (e) { return false; }
     }
     function markSent() {
+      if (TEST_MODE) return;
       try { localStorage.setItem(DONE_KEY, '1'); } catch (e) {}
     }
 

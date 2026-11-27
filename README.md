@@ -23,6 +23,10 @@ Después de cualquier cambio: **Implementar → Gestionar implementaciones → e
 | `ALLOW_RETAKE` | `true` permite más de un intento por nombre |
 | `SHOW_REVIEW` | `false` oculta al alumno qué preguntas acertó |
 
+## Probar como docente
+
+Agrega `?prueba=1` al final de la URL para probar varias veces desde el mismo dispositivo. Usa un nombre distinto en cada prueba (el bloqueo por nombre sigue activo) y borra las filas de prueba.
+
 ## Hoja "Resultados"
 
 Una fila por intento: fecha y hora, nombre del alumno, aciertos, calificación (0–10), minutos, salidas de pestaña y la opción marcada en cada pregunta (letra de la clave original, con ✓ o ✗). Las preguntas y opciones se muestran en orden aleatorio a cada alumno.
