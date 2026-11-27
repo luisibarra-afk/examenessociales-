@@ -1,6 +1,6 @@
 # Examen Segundo Parcial — Ciencias Sociales I (CBTis 179)
 
-Examen autocalificable de 10 preguntas de opción múltiple (propósitos formativos 3 y 4), hecho con Google Apps Script. La calificación se calcula en el servidor y cada intento se guarda en una hoja de Google Sheets.
+Examen autocalificable de 10 preguntas de opción múltiple (propósitos formativos 3 y 4) para primer semestre de Mecatrónica, turno vespertino, hecho con Google Apps Script. La calificación se calcula en el servidor y cada intento se guarda en una hoja de Google Sheets.
 
 ## Archivos
 
@@ -24,9 +24,9 @@ Después de cualquier cambio: **Implementar → Gestionar implementaciones → e
 | Opción | Efecto |
 | --- | --- |
 | `EXAM_OPEN` | `false` cierra el examen |
-| `ALLOW_RETAKE` | `true` permite más de un intento por nombre + grupo |
+| `ALLOW_RETAKE` | `true` permite más de un intento por nombre |
 | `SHOW_REVIEW` | `false` oculta al alumno qué preguntas acertó |
 
 ## Hoja "Resultados"
 
-Una fila por intento: fecha y hora, nombre, grupo, aciertos, calificación (0–10), minutos, salidas de pestaña y la opción marcada en cada pregunta (letra de la clave original, con ✓ o ✗). Las preguntas y opciones se muestran en orden aleatorio a cada alumno.
+Una fila por intento: fecha y hora, nombre del alumno, aciertos, calificación (0–10), minutos, salidas de pestaña y la opción marcada en cada pregunta (letra de la clave original, con ✓ o ✗). Las preguntas y opciones se muestran en orden aleatorio a cada alumno.

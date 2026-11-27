@@ -122,9 +122,6 @@
       <label class="field">Nombre completo (apellidos y nombre)
         <input id="nombre" type="text" autocomplete="name" placeholder="Ej. Hernández López María Fernanda">
       </label>
-      <label class="field">Grupo
-        <input id="grupo" type="text" maxlength="5" placeholder="Ej. 1E">
-      </label>
       <ul class="rules">
         <li>Son 10 preguntas de opción múltiple. Solo una respuesta es correcta.</li>
         <li>Tienes un solo intento. Al enviar ya no podrás cambiar tus respuestas.</li>
@@ -244,11 +241,8 @@
     $('btnStart').addEventListener('click', function () {
       clearError();
       var nombre = $('nombre').value.trim();
-      var grupo = $('grupo').value.trim();
       if (nombre.split(/\s+/).length < 2 || nombre.length < 5) { showError('Escribe tu nombre completo.'); return; }
-      if (!grupo) { showError('Escribe tu grupo.'); return; }
       $('nombre').disabled = true;
-      $('grupo').disabled = true;
       hide('start');
       renderQuestions();
       show('exam');
@@ -291,7 +285,6 @@
         })
         .submitExam({
           nombre: $('nombre').value,
-          grupo: $('grupo').value,
           answers: answers,
           startedAt: startedAt,
           tabSwitches: tabSwitches
@@ -313,7 +306,7 @@
 
     function showResult(res) {
       hide('exam');
-      $('resName').textContent = $('nombre').value.trim() + ' — Grupo ' + $('grupo').value.trim().toUpperCase();
+      $('resName').textContent = $('nombre').value.trim();
       $('resGrade').textContent = res.calificacion.toFixed(1);
       $('resHits').textContent = res.aciertos + ' de ' + res.total + ' aciertos';
       var rv = $('review');

@@ -7,10 +7,10 @@
 
 const CONFIG = {
   TITLE: 'Examen Segundo Parcial — Ciencias Sociales I',
-  SUBTITLE: 'Primer semestre | Propósitos formativos 3 y 4',
+  SUBTITLE: 'Primer semestre · Mecatrónica · Turno vespertino',
   SHEET_NAME: 'Resultados',
   EXAM_OPEN: true,        // false = el examen deja de aceptar respuestas
-  ALLOW_RETAKE: false,    // false = un solo intento por nombre + grupo
+  ALLOW_RETAKE: false,    // false = un solo intento por nombre
   SHOW_REVIEW: true       // true = al terminar, el alumno ve qué preguntas acertó (no ve la respuesta correcta)
 };
 
@@ -144,10 +144,9 @@ function submitExam(payload) {
     return { ok: false, msg: 'El examen ya está cerrado.' };
   }
   const nombre = String((payload && payload.nombre) || '').trim().replace(/\s+/g, ' ');
-  const grupo = String((payload && payload.grupo) || '').trim().toUpperCase();
   const answers = (payload && payload.answers) || {};
-  if (nombre.length < 5 || !grupo) {
-    return { ok: false, msg: 'Escribe tu nombre completo y tu grupo.' };
+  if (nombre.length < 5) {
+    return { ok: false, msg: 'Escribe tu nombre completo.' };
   }
 
   const lock = LockService.getScriptLock();
@@ -156,13 +155,13 @@ function submitExam(payload) {
     const sh = getSheet_();
 
     if (!CONFIG.ALLOW_RETAKE && sh.getLastRow() > 1) {
-      const key = normalize_(nombre) + '|' + normalize_(grupo);
-      const rows = sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues();
+      const key = normalize_(nombre);
+      const rows = sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues();
       const exists = rows.some(function (r) {
-        return normalize_(r[0]) + '|' + normalize_(r[1]) === key;
+        return normalize_(r[0]) === key;
       });
       if (exists) {
-        return { ok: false, msg: 'Ya existe un examen registrado con ese nombre y grupo. Si es un error, avisa a tu docente.' };
+        return { ok: false, msg: 'Ya existe un examen registrado con ese nombre. Si es un error, avisa a tu docente.' };
       }
     }
 
@@ -184,7 +183,7 @@ function submitExam(payload) {
     const minutos = inicio ? Math.round((Date.now() - inicio) / 60000) : '';
     const salidas = Number(payload.tabSwitches) || 0;
 
-    sh.appendRow([new Date(), nombre, grupo, aciertos, calificacion, minutos, salidas].concat(marcadas));
+    sh.appendRow([new Date(), nombre, aciertos, calificacion, minutos, salidas].concat(marcadas));
 
     return {
       ok: true,
@@ -203,7 +202,7 @@ function getSheet_() {
   let sh = ss.getSheetByName(CONFIG.SHEET_NAME);
   if (!sh) sh = ss.insertSheet(CONFIG.SHEET_NAME);
   if (sh.getLastRow() === 0) {
-    const header = ['Fecha y hora', 'Nombre', 'Grupo', 'Aciertos', 'Calificación', 'Minutos', 'Salidas de pestaña']
+    const header = ['Fecha y hora', 'Nombre', 'Aciertos', 'Calificación', 'Minutos', 'Salidas de pestaña']
       .concat(QUESTIONS.map(function (q) { return 'P' + q.id + ' (clave ' + LETTERS[q.answer] + ')'; }));
     sh.appendRow(header);
     sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#9b1c1c').setFontColor('#ffffff');
