@@ -32,4 +32,4 @@ Agrega `?prueba=1` al final de la URL para probar varias veces desde el mismo di
 
 ## Hoja "Resultados 3er parcial"
 
-Se crea sola la primera vez que alguien envía. Una fila por intento: fecha y hora, nombre del alumno, aciertos, calificación (0–10), puntos del 30% (0–3), minutos, salidas de pestaña y la opción marcada en cada pregunta (letra de la clave original, con ✓ o ✗). Las preguntas y opciones se muestran en orden aleatorio a cada alumno.
+Se crea sola la primera vez que alguien envía. Una fila por intento: fecha y hora, nombre del alumno, aciertos, calificación (0–10), puntos del 30% (0–3), minutos, salidas de pestaña y la opción marcada en cada pregunta (letra de la clave original, con ✓ o ✗). Las preguntas se muestran en orden aleatorio a cada alumno y la respuesta correcta queda 5 veces en a), 5 en b), 5 en c) y 5 en d).

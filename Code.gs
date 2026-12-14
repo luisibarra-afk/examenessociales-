@@ -22,7 +22,7 @@ const CONFIG = {
 // answer = índice de la opción correcta (0 = a, 1 = b, 2 = c, 3 = d)
 // Propósito 1: P1–P5 · Propósito 2: P6–P15 · Propósito 3: P16–P18 · Propósito 4: P19–P20
 // Clave impresa: 1-C 2-A 3-D 4-B 5-D 6-C 7-A 8-B 9-C 10-D 11-A 12-C 13-B 14-D 15-A 16-D 17-C 18-A 19-B 20-B
-// (en línea las preguntas y las opciones además se barajan por alumno)
+// (en línea las preguntas se barajan por alumno y la correcta queda 5 veces en cada letra)
 const QUESTIONS = [
   {
     id: 1,
@@ -40,9 +40,9 @@ const QUESTIONS = [
     text: 'La principal tarea del Estado es:',
     options: [
       'Organizar la vida de la población y proteger sus derechos.',
-      'Vender productos a otros países.',
-      'Decidir la religión de las personas.',
-      'Ganar dinero para los gobernantes.'
+      'Vender productos a otros países para que haya más dinero.',
+      'Decidir la religión y las costumbres que debe seguir cada persona.',
+      'Ganar dinero para los gobernantes y sus familias.'
     ],
     answer: 0   // A
   },
@@ -50,9 +50,9 @@ const QUESTIONS = [
     id: 3,
     text: 'Que el Estado sea garante de los derechos humanos significa que:',
     options: [
-      'Solo algunas personas tienen derechos.',
-      'Los derechos se compran.',
-      'Cada persona debe defender sus derechos sola.',
+      'Solo algunas personas tienen derechos, según lo que decida el gobierno.',
+      'Los derechos se tienen que comprar o pagar en una oficina de gobierno.',
+      'Cada persona debe defender sus derechos sola, sin ayuda del gobierno.',
       'Debe respetar, proteger y hacer cumplir los derechos de todas las personas.'
     ],
     answer: 3   // D
@@ -61,10 +61,10 @@ const QUESTIONS = [
     id: 4,
     text: '¿Cuál es la ley más importante del sistema jurídico mexicano?',
     options: [
-      'El reglamento de tránsito.',
+      'El reglamento de tránsito de cada ciudad del país.',
       'La Constitución Política de los Estados Unidos Mexicanos.',
-      'El reglamento escolar.',
-      'La Ley Federal del Trabajo.'
+      'El reglamento escolar que tiene cada escuela del país.',
+      'La Ley Federal del Trabajo, para empleados y patrones.'
     ],
     answer: 1   // B
   },
@@ -72,9 +72,9 @@ const QUESTIONS = [
     id: 5,
     text: 'En México, el poder que se encarga de hacer las leyes es el:',
     options: [
-      'Poder Ejecutivo (presidencia)',
-      'Poder Judicial (jueces)',
-      'Poder Militar',
+      'Poder Ejecutivo (Presidencia de la República)',
+      'Poder Judicial (Suprema Corte de Justicia)',
+      'Poder Militar (Ejército y Marina)',
       'Poder Legislativo (Congreso de la Unión)'
     ],
     answer: 3   // D
@@ -83,10 +83,10 @@ const QUESTIONS = [
     id: 6,
     text: 'En México, una persona es ciudadana cuando:',
     options: [
-      'Nace en cualquier país.',
-      'Termina la secundaria.',
+      'Nace en cualquier país del mundo, sin importar dónde.',
+      'Termina la secundaria y entra al bachillerato.',
       'Cumple 18 años y tiene un modo honesto de vivir.',
-      'Tiene un trabajo.'
+      'Consigue su primer trabajo y empieza a ganar dinero.'
     ],
     answer: 2   // C
   },
@@ -138,10 +138,10 @@ const QUESTIONS = [
     id: 11,
     text: 'En la democracia representativa, los ciudadanos:',
     options: [
-      'Eligen con su voto a representantes (diputados, senadores) que toman decisiones por ellos.',
-      'No pueden votar.',
-      'Deciden todo sin gobierno.',
-      'Obedecen a un rey.'
+      'Eligen con su voto a diputados y senadores que deciden por ellos.',
+      'No pueden votar, porque las decisiones las toma solo el presidente.',
+      'Deciden todo directamente en asambleas, sin necesidad de un gobierno.',
+      'Obedecen a un rey que hereda el poder de su familia.'
     ],
     answer: 0   // A
   },
@@ -160,10 +160,10 @@ const QUESTIONS = [
     id: 13,
     text: 'La justicia social busca que:',
     options: [
-      'Los ricos tengan más dinero.',
-      'Todas las personas tengan acceso a lo básico (salud, educación, vivienda) y haya menos desigualdad.',
-      'Solo los que viven en la ciudad tengan servicios.',
-      'Cada quien se las arregle como pueda.'
+      'Las personas con más dinero tengan todavía más privilegios que las demás.',
+      'Todas las personas tengan salud, educación y vivienda, y haya menos desigualdad.',
+      'Solo quienes viven en las ciudades grandes tengan servicios de salud y escuela.',
+      'Cada quien se las arregle como pueda, sin ayuda del gobierno ni de nadie.'
     ],
     answer: 1   // B
   },
@@ -171,10 +171,10 @@ const QUESTIONS = [
     id: 14,
     text: 'Una política pública es:',
     options: [
-      'Una pelea entre partidos políticos.',
-      'Una regla que pone cada familia en su casa.',
-      'Una noticia en la televisión.',
-      'Un plan o programa del gobierno para resolver un problema de la sociedad, como las becas para estudiantes.'
+      'Una pelea entre partidos políticos durante las campañas para ganar votos.',
+      'Una regla que pone cada familia en su casa para organizar las tareas del hogar.',
+      'Una noticia sobre el gobierno que se transmite en la televisión o en internet.',
+      'Un programa del gobierno para resolver un problema social, como las becas.'
     ],
     answer: 3   // D
   },
@@ -183,9 +183,9 @@ const QUESTIONS = [
     text: 'La democracia permite a la ciudadanía:',
     options: [
       'Participar en las decisiones del país y exigir sus derechos.',
-      'Hacer lo que quiera sin respetar a nadie.',
-      'No pagar impuestos.',
-      'Elegir al presidente para toda la vida.'
+      'Hacer lo que quiera sin respetar las leyes ni a las demás personas.',
+      'Dejar de pagar impuestos cuando no está de acuerdo con el gobierno.',
+      'Elegir a un presidente que se quede en el cargo toda la vida.'
     ],
     answer: 0   // A
   },
@@ -193,9 +193,9 @@ const QUESTIONS = [
     id: 16,
     text: 'El tequio (trabajo gratuito que hacen todos para su comunidad en pueblos indígenas) es un ejemplo de:',
     options: [
-      'Ley federal',
-      'Norma religiosa',
-      'Moda',
+      'Ley federal (escrita por el Congreso de la Unión)',
+      'Norma religiosa (marcada por una iglesia)',
+      'Moda (algo que se hace un tiempo y luego se olvida)',
       'Normatividad consuetudinaria (usos y costumbres)'
     ],
     answer: 3   // D
@@ -204,10 +204,10 @@ const QUESTIONS = [
     id: 17,
     text: 'Ver el contrato social con perspectiva intercultural significa:',
     options: [
-      'Que solo una cultura pone las reglas.',
-      'Que las culturas indígenas desaparezcan.',
+      'Que solo la cultura de la mayoría ponga las reglas para todo el país.',
+      'Que los pueblos indígenas dejen sus tradiciones para ser iguales a los demás.',
       'Que las reglas comunes respeten a todas las culturas y pueblos del país.',
-      'Que no haya reglas.'
+      'Que cada pueblo haga sus propias leyes sin respetar la Constitución.'
     ],
     answer: 2   // C
   },
@@ -237,10 +237,10 @@ const QUESTIONS = [
     id: 20,
     text: '¿Cuál de estos casos es un ejemplo de exclusión social?',
     options: [
-      'Una escuela da becas a quien más lo necesita.',
+      'Una escuela da becas a los estudiantes que más lo necesitan para que no dejen de estudiar.',
       'A una persona no la atienden en una oficina de gobierno por hablar solo su lengua indígena.',
-      'Un hospital atiende a todas las personas por igual.',
-      'Un municipio construye un centro de salud en una comunidad lejana.'
+      'Un hospital público atiende a todas las personas por igual, sin importar de dónde vienen.',
+      'Un municipio construye un centro de salud en una comunidad que está muy lejos de la ciudad.'
     ],
     answer: 1   // B
   }
@@ -267,13 +267,16 @@ function getExam() {
   if (!CONFIG.EXAM_OPEN) {
     return { open: false, title: CONFIG.TITLE, subtitle: CONFIG.SUBTITLE };
   }
-  const questions = shuffle_(QUESTIONS.map(function (q) {
-    return {
-      id: q.id,
-      text: q.text,
-      options: shuffle_(q.options.map(function (t, i) { return { i: i, t: t }; }))
-    };
-  }));
+  // Reparto equilibrado: la respuesta correcta cae el mismo número de veces en a), b), c) y d)
+  // para cada alumno (con 20 preguntas, 5 en cada letra), en un orden distinto cada vez.
+  const slots = shuffle_(QUESTIONS.map(function (q, k) { return k % LETTERS.length; }));
+  const questions = shuffle_(QUESTIONS).map(function (q, k) {
+    const opts = q.options.map(function (t, i) { return { i: i, t: t }; });
+    const correct = opts[q.answer];
+    const others = shuffle_(opts.filter(function (o) { return o.i !== q.answer; }));
+    others.splice(slots[k], 0, correct);
+    return { id: q.id, text: q.text, options: others };
+  });
   return { open: true, title: CONFIG.TITLE, subtitle: CONFIG.SUBTITLE, questions: questions };
 }
 
