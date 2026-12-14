@@ -1,132 +1,248 @@
 /**
- * Examen Segundo Parcial — Ciencias Sociales I (CBTis 179)
- * Examen autocalificable: la calificación se calcula en el servidor
- * (las respuestas correctas nunca se envían al navegador del alumno)
- * y cada intento se guarda en la hoja "Resultados".
+ * Examen Tercer Parcial — Ciencias Sociales I (CBTis 179)
+ * Examen autocalificable de 20 preguntas (propósitos formativos 1 a 4).
+ * La calificación se calcula en el servidor (las respuestas correctas nunca
+ * se envían al navegador del alumno) y cada intento se guarda en la hoja
+ * "Resultados 3er parcial".
+ * El examen vale el 30% del parcial: se registra la calificación (0–10) y los
+ * puntos que aporta (0–3).
  * Todo el proyecto vive en este único archivo: no hace falta crear archivos HTML.
  */
 
 const CONFIG = {
-  TITLE: 'Examen Segundo Parcial — Ciencias Sociales I',
+  TITLE: 'Examen Tercer Parcial — Ciencias Sociales I',
   SUBTITLE: 'Primer semestre · Mecatrónica · Turno vespertino',
-  SHEET_NAME: 'Resultados',
+  SHEET_NAME: 'Resultados 3er parcial',
+  WEIGHT: 0.30,           // el examen vale 30% de la calificación del parcial
   EXAM_OPEN: true,        // false = el examen deja de aceptar respuestas
   ALLOW_RETAKE: false,    // false = un solo intento por nombre
   SHOW_REVIEW: true       // true = al terminar, el alumno ve qué preguntas acertó (no ve la respuesta correcta)
 };
 
 // answer = índice de la opción correcta (0 = a, 1 = b, 2 = c, 3 = d)
-// Clave impresa: 1-C 2-A 3-D 4-B 5-D 6-C 7-A 8-B 9-C 10-D (en línea las opciones además se barajan por alumno)
+// Propósito 1: P1–P5 · Propósito 2: P6–P15 · Propósito 3: P16–P18 · Propósito 4: P19–P20
+// Clave impresa: 1-C 2-A 3-D 4-B 5-D 6-C 7-A 8-B 9-C 10-D 11-A 12-C 13-B 14-D 15-A 16-D 17-C 18-A 19-B 20-B
+// (en línea las preguntas y las opciones además se barajan por alumno)
 const QUESTIONS = [
   {
     id: 1,
-    text: 'Para Émile Durkheim, las normas sociales son:',
+    text: 'El Estado está formado por tres elementos. ¿Cuáles son?',
     options: [
-      'Reglas que cada quien inventa como quiere.',
-      'Gustos personales de cada persona.',
-      'Reglas que aprendemos de la sociedad y que nos dicen cómo comportarnos.',
-      'Leyes que solo usan los jueces.'
+      'Escuelas, hospitales y carreteras.',
+      'Presidente, diputados y jueces.',
+      'Población, territorio y gobierno.',
+      'Bandera, himno y escudo.'
     ],
     answer: 2   // C
   },
   {
     id: 2,
-    text: 'Saludar al llegar al salón es una norma:',
+    text: 'La principal tarea del Estado es:',
     options: [
-      'Social (de trato)',
-      'Jurídica (de la ley)',
-      'Religiosa',
-      'Deportiva'
+      'Organizar la vida de la población y proteger sus derechos.',
+      'Vender productos a otros países.',
+      'Decidir la religión de las personas.',
+      'Ganar dinero para los gobernantes.'
     ],
     answer: 0   // A
   },
   {
     id: 3,
-    text: 'Cuando una comunidad indígena elige a sus autoridades como lo hacían sus abuelos, a eso se le llama:',
+    text: 'Que el Estado sea garante de los derechos humanos significa que:',
     options: [
-      'Ley federal',
-      'Moda',
-      'Reglamento escolar',
-      'Usos y costumbres'
+      'Solo algunas personas tienen derechos.',
+      'Los derechos se compran.',
+      'Cada persona debe defender sus derechos sola.',
+      'Debe respetar, proteger y hacer cumplir los derechos de todas las personas.'
     ],
     answer: 3   // D
   },
   {
     id: 4,
-    text: 'Según Rousseau, el contrato social es:',
+    text: '¿Cuál es la ley más importante del sistema jurídico mexicano?',
     options: [
-      'Un contrato para rentar una casa.',
-      'Un acuerdo entre las personas para vivir con reglas comunes.',
-      'Una orden del rey.',
-      'Un contrato de trabajo.'
+      'El reglamento de tránsito.',
+      'La Constitución Política de los Estados Unidos Mexicanos.',
+      'El reglamento escolar.',
+      'La Ley Federal del Trabajo.'
     ],
     answer: 1   // B
   },
   {
     id: 5,
-    text: 'Ver el contrato social con perspectiva de género busca que:',
+    text: 'En México, el poder que se encarga de hacer las leyes es el:',
     options: [
-      'Los hombres tengan más derechos.',
-      'Las mujeres no participen en política.',
-      'Solo las mujeres tengan derechos.',
-      'Mujeres y hombres tengan los mismos derechos y oportunidades.'
+      'Poder Ejecutivo (presidencia)',
+      'Poder Judicial (jueces)',
+      'Poder Militar',
+      'Poder Legislativo (Congreso de la Unión)'
     ],
     answer: 3   // D
   },
   {
     id: 6,
-    text: '¿Quién se encarga de la basura y el alumbrado público de tu colonia?',
+    text: 'En México, una persona es ciudadana cuando:',
     options: [
-      'El gobierno federal',
-      'El gobierno estatal',
-      'El gobierno municipal (presidencia municipal)',
-      'La ONU'
+      'Nace en cualquier país.',
+      'Termina la secundaria.',
+      'Cumple 18 años y tiene un modo honesto de vivir.',
+      'Tiene un trabajo.'
     ],
     answer: 2   // C
   },
   {
     id: 7,
-    text: 'Una acción afirmativa es una medida para:',
+    text: 'Votar en las elecciones y poder ser candidato son derechos de la ciudadanía:',
     options: [
-      'Ayudar a un grupo en desventaja a tener las mismas oportunidades.',
-      'Castigar a las personas que se portan mal.',
-      'Dar privilegios a las personas ricas.',
-      'Quitarle derechos a un grupo.'
+      'Política',
+      'Cultural',
+      'Económica',
+      'Civil'
     ],
     answer: 0   // A
   },
   {
     id: 8,
-    text: 'Discriminar a alguien por su edad se llama:',
+    text: 'Expresar tus ideas libremente y viajar por todo el país son derechos de la ciudadanía:',
     options: [
-      'Racismo',
-      'Edadismo',
-      'Machismo',
-      'Clasismo'
+      'Económica',
+      'Civil',
+      'Política',
+      'Cultural'
     ],
     answer: 1   // B
   },
   {
     id: 9,
-    text: '¿Cuál de estas normas NO está escrita en una ley?',
+    text: 'Tener un trabajo digno con un salario justo es un derecho de la ciudadanía:',
     options: [
-      'Pagar impuestos.',
-      'Respetar el semáforo.',
-      'Decir "gracias" cuando alguien te ayuda.',
-      'Tener credencial para votar.'
+      'Cultural',
+      'Política',
+      'Económica',
+      'Civil'
     ],
     answer: 2   // C
   },
   {
     id: 10,
-    text: 'Si en una comunidad no hay escuela ni centro de salud, sus habitantes:',
+    text: 'Hablar tu lengua indígena y conservar las tradiciones de tu comunidad es un derecho de la ciudadanía:',
     options: [
-      'Tienen más derechos que los demás.',
-      'No necesitan esos servicios.',
-      'Viven en una ciudad grande.',
-      'Tienen menos acceso a sus derechos (exclusión social).'
+      'Política',
+      'Económica',
+      'Civil',
+      'Cultural'
     ],
     answer: 3   // D
+  },
+  {
+    id: 11,
+    text: 'En la democracia representativa, los ciudadanos:',
+    options: [
+      'Eligen con su voto a representantes (diputados, senadores) que toman decisiones por ellos.',
+      'No pueden votar.',
+      'Deciden todo sin gobierno.',
+      'Obedecen a un rey.'
+    ],
+    answer: 0   // A
+  },
+  {
+    id: 12,
+    text: 'Una consulta popular, donde la gente vota directamente si se hace o no una obra, es un ejemplo de democracia:',
+    options: [
+      'Monárquica',
+      'Representativa',
+      'Participativa',
+      'Militar'
+    ],
+    answer: 2   // C
+  },
+  {
+    id: 13,
+    text: 'La justicia social busca que:',
+    options: [
+      'Los ricos tengan más dinero.',
+      'Todas las personas tengan acceso a lo básico (salud, educación, vivienda) y haya menos desigualdad.',
+      'Solo los que viven en la ciudad tengan servicios.',
+      'Cada quien se las arregle como pueda.'
+    ],
+    answer: 1   // B
+  },
+  {
+    id: 14,
+    text: 'Una política pública es:',
+    options: [
+      'Una pelea entre partidos políticos.',
+      'Una regla que pone cada familia en su casa.',
+      'Una noticia en la televisión.',
+      'Un plan o programa del gobierno para resolver un problema de la sociedad, como las becas para estudiantes.'
+    ],
+    answer: 3   // D
+  },
+  {
+    id: 15,
+    text: 'La democracia permite a la ciudadanía:',
+    options: [
+      'Participar en las decisiones del país y exigir sus derechos.',
+      'Hacer lo que quiera sin respetar a nadie.',
+      'No pagar impuestos.',
+      'Elegir al presidente para toda la vida.'
+    ],
+    answer: 0   // A
+  },
+  {
+    id: 16,
+    text: 'El tequio (trabajo gratuito que hacen todos para su comunidad en pueblos indígenas) es un ejemplo de:',
+    options: [
+      'Ley federal',
+      'Norma religiosa',
+      'Moda',
+      'Normatividad consuetudinaria (usos y costumbres)'
+    ],
+    answer: 3   // D
+  },
+  {
+    id: 17,
+    text: 'Ver el contrato social con perspectiva intercultural significa:',
+    options: [
+      'Que solo una cultura pone las reglas.',
+      'Que las culturas indígenas desaparezcan.',
+      'Que las reglas comunes respeten a todas las culturas y pueblos del país.',
+      'Que no haya reglas.'
+    ],
+    answer: 2   // C
+  },
+  {
+    id: 18,
+    text: 'Si necesitas sacar tu pasaporte para viajar a otro país, acudes a una institución del gobierno:',
+    options: [
+      'Federal',
+      'Municipal',
+      'Estatal',
+      'Escolar'
+    ],
+    answer: 0   // A
+  },
+  {
+    id: 19,
+    text: 'Poner rampas y elevadores para personas en silla de ruedas es un ejemplo de:',
+    options: [
+      'Discriminación',
+      'Inclusión',
+      'Edadismo',
+      'Exclusión'
+    ],
+    answer: 1   // B
+  },
+  {
+    id: 20,
+    text: '¿Cuál de estos casos es un ejemplo de exclusión social?',
+    options: [
+      'Una escuela da becas a quien más lo necesita.',
+      'A una persona no la atienden en una oficina de gobierno por hablar solo su lengua indígena.',
+      'Un hospital atiende a todas las personas por igual.',
+      'Un municipio construye un centro de salud en una comunidad lejana.'
+    ],
+    answer: 1   // B
   }
 ];
 
@@ -202,17 +318,21 @@ function submitExam(payload) {
 
     const total = QUESTIONS.length;
     const calificacion = Math.round((aciertos / total) * 100) / 10;  // escala 0–10, un decimal
+    const puntos = Math.round(calificacion * CONFIG.WEIGHT * 100) / 100;  // aporte al parcial (30% → 0–3 puntos)
     const inicio = Number(payload.startedAt) || 0;
     const minutos = inicio ? Math.round((Date.now() - inicio) / 60000) : '';
     const salidas = Number(payload.tabSwitches) || 0;
 
-    sh.appendRow([new Date(), nombre, aciertos, calificacion, minutos, salidas].concat(marcadas));
+    sh.appendRow([new Date(), nombre, aciertos, calificacion, puntos, minutos, salidas].concat(marcadas));
 
     return {
       ok: true,
       aciertos: aciertos,
       total: total,
       calificacion: calificacion,
+      puntos: puntos,
+      peso: Math.round(CONFIG.WEIGHT * 100),
+      maxPuntos: Math.round(CONFIG.WEIGHT * 10 * 100) / 100,
       detalle: CONFIG.SHOW_REVIEW ? detalle : null
     };
   } finally {
@@ -225,7 +345,7 @@ function getSheet_() {
   let sh = ss.getSheetByName(CONFIG.SHEET_NAME);
   if (!sh) sh = ss.insertSheet(CONFIG.SHEET_NAME);
   if (sh.getLastRow() === 0) {
-    const header = ['Fecha y hora', 'Nombre', 'Aciertos', 'Calificación', 'Minutos', 'Salidas de pestaña']
+    const header = ['Fecha y hora', 'Nombre', 'Aciertos', 'Calificación (0–10)', 'Puntos ' + Math.round(CONFIG.WEIGHT * 100) + '% (0–' + (CONFIG.WEIGHT * 10) + ')', 'Minutos', 'Salidas de pestaña']
       .concat(QUESTIONS.map(function (q) { return 'P' + q.id + ' (clave ' + LETTERS[q.answer] + ')'; }));
     sh.appendRow(header);
     sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#9b1c1c').setFontColor('#ffffff');
@@ -373,7 +493,8 @@ const HTML_PAGE = `<!DOCTYPE html>
         <input id="nombre" type="text" autocomplete="name" placeholder="Ej. Hernández López María Fernanda">
       </label>
       <ul class="rules">
-        <li>Son 10 preguntas de opción múltiple. Solo una respuesta es correcta.</li>
+        <li>Son 20 preguntas de opción múltiple. Solo una respuesta es correcta.</li>
+        <li>El examen vale el 30% de tu calificación del parcial.</li>
         <li>Tienes un solo intento. Al enviar ya no podrás cambiar tus respuestas.</li>
         <li>Se registra si sales de esta pestaña durante el examen.</li>
       </ul>
@@ -383,7 +504,7 @@ const HTML_PAGE = `<!DOCTYPE html>
     <!-- Paso 2: preguntas -->
     <section id="exam" class="hidden">
       <div class="progress">
-        <span id="progressText">0 de 10 contestadas</span>
+        <span id="progressText">0 de 20 contestadas</span>
         <div class="bar"><span id="progressBar"></span></div>
       </div>
       <div id="questions"></div>
@@ -395,6 +516,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       <p id="resName"></p>
       <div class="big" id="resGrade"></div>
       <p id="resHits"></p>
+      <p id="resWeight" style="font-weight:600"></p>
       <div id="review" class="review"></div>
       <p style="color:var(--muted);font-size:.9rem;margin-top:16px">Tu resultado ya quedó registrado. Puedes cerrar esta página.</p>
     </section>
@@ -407,7 +529,7 @@ const HTML_PAGE = `<!DOCTYPE html>
     var answers = {};
     var startedAt = 0;
     var tabSwitches = 0;
-    var DONE_KEY = 'cs1_parcial2_enviado';
+    var DONE_KEY = 'cs1_parcial3_enviado';
 
     function $(id) { return document.getElementById(id); }
     function show(id) { $(id).classList.remove('hidden'); }
@@ -571,6 +693,7 @@ const HTML_PAGE = `<!DOCTYPE html>
       $('resName').textContent = $('nombre').value.trim();
       $('resGrade').textContent = res.calificacion.toFixed(1);
       $('resHits').textContent = res.aciertos + ' de ' + res.total + ' aciertos';
+      $('resWeight').textContent = 'Equivale a ' + res.puntos.toFixed(2) + ' de ' + res.maxPuntos.toFixed(1) + ' puntos (el examen vale ' + res.peso + '% del parcial)';
       var rv = $('review');
       rv.innerHTML = '';
       if (res.detalle) {
