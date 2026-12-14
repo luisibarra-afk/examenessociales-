@@ -4,20 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Examen Tercer Parcial — Ciencias Sociales I</title>
+  <!--
+    El examen se abre directamente en Apps Script (no dentro de un iframe):
+    dentro de un iframe Google muestra "No se pudo abrir el archivo en este momento"
+    cuando hay varias cuentas de Google abiertas o el navegador bloquea cookies de terceros.
+  -->
+  <meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbxSEe_hFtYd3lwM0uc45c9o5gK_MbjZt1Qt9MUV4trCzKm0oX6AFkugE0c9dTLjHptO/exec">
+  <script>
+    location.replace('https://script.google.com/macros/s/AKfycbxSEe_hFtYd3lwM0uc45c9o5gK_MbjZt1Qt9MUV4trCzKm0oX6AFkugE0c9dTLjHptO/exec' + location.search);
+  </script>
   <style>
-    html, body { margin: 0; height: 100%; background: #f6f3f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    iframe { display: block; width: 100%; height: 100%; border: 0; }
-    .fallback { position: fixed; bottom: 12px; right: 12px; font-size: 13px; }
-    .fallback a { color: #9b1c1c; background: #fff; border: 1px solid #e3ddd8; border-radius: 6px; padding: 6px 10px; text-decoration: none; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f3f0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; text-align: center; padding: 16px; box-sizing: border-box; }
+    a { display: inline-block; margin-top: 12px; background: #9b1c1c; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbxSEe_hFtYd3lwM0uc45c9o5gK_MbjZt1Qt9MUV4trCzKm0oX6AFkugE0c9dTLjHptO/exec"
-    title="Examen Tercer Parcial — Ciencias Sociales I"
-    allow="clipboard-write"></iframe>
-  <div class="fallback">
-    <a href="https://script.google.com/macros/s/AKfycbxSEe_hFtYd3lwM0uc45c9o5gK_MbjZt1Qt9MUV4trCzKm0oX6AFkugE0c9dTLjHptO/exec" target="_top">¿No carga? Ábrelo aquí</a>
+  <div>
+    <p>Abriendo el examen…</p>
+    <a href="https://script.google.com/macros/s/AKfycbxSEe_hFtYd3lwM0uc45c9o5gK_MbjZt1Qt9MUV4trCzKm0oX6AFkugE0c9dTLjHptO/exec">Si no se abre, toca aquí</a>
   </div>
 </body>
 </html>
