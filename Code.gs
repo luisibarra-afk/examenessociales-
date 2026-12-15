@@ -249,6 +249,11 @@ const QUESTIONS = [
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 function doGet(e) {
+  // ?api=exam → devuelve el examen (sin respuestas) en JSON para la página index.html
+  // que está publicada en Vercel / GitHub Pages
+  if (e && e.parameter && e.parameter.api === 'exam') {
+    return json_(getExam());
+  }
   // La página está dentro de este mismo archivo (HTML_PAGE, al final): no se necesita un archivo HTML aparte
   const t = HtmlService.createTemplate(HTML_PAGE);
   // El examen (sin respuestas) va incrustado en la página: no depende de google.script.run para cargar
@@ -260,6 +265,20 @@ function doGet(e) {
     .setTitle(CONFIG.TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/** Recibe el envío de la página index.html (Vercel / GitHub Pages), califica y responde en JSON. */
+function doPost(e) {
+  try {
+    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    return json_(submitExam(payload));
+  } catch (err) {
+    return json_({ ok: false, msg: 'No se pudo registrar el examen. Intenta de nuevo. (' + err.message + ')' });
+  }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
 /** Envía el examen al navegador SIN respuestas, con preguntas y opciones en orden aleatorio. */

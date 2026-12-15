@@ -8,6 +8,8 @@ Todo está en `Code.gs`: configuración, preguntas, clave, calificación, regist
 
 El examen del segundo parcial quedó en `parcial2/Code.gs`.
 
+`index.html` es la página del examen que se publica en Vercel / GitHub Pages. Pide las preguntas a Apps Script (`?api=exam`) y envía las respuestas con POST (`doPost`); Apps Script califica y guarda en la hoja. Las peticiones van sin cookies de Google, así que no falla con varias cuentas abiertas. La URL directa de Apps Script sigue funcionando.
+
 ## Instalación
 
 1. Crea una hoja de Google Sheets nueva y entra a **Extensiones → Apps Script**.
